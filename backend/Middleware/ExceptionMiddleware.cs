@@ -46,7 +46,7 @@ public sealed class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionM
             problem.Instance = context.Request.Path;
             problem.Extensions["traceId"] = context.TraceIdentifier;
             context.Response.StatusCode = problem.Status!.Value;
-            await context.Response.WriteAsJsonAsync(problem, options: null,
+            await context.Response.WriteAsJsonAsync(problem, problem.GetType(), options: null,
                 contentType: "application/problem+json", cancellationToken: context.RequestAborted);
         }
     }
